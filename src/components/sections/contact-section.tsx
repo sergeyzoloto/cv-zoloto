@@ -160,7 +160,7 @@ export function ContactSection() {
       title={contactData.title}
       description={contactData.description}
     >
-      <div className="flex flex-row justify-center lg:gap-4 xl:gap-8 casual:w-full casual:max-w-2xl casual:mx-auto casual:sm:mx-0">
+      <div className="flex flex-row justify-center lg:gap-4 xl:gap-8 casual:w-full">
         {contactInfoCard}
       </div>
     </Section>

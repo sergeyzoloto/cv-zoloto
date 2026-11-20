@@ -163,7 +163,7 @@ export function Section({
             <Reveal
               className={cn(
                 "space-y-2 text-center flex-none",
-                isCasual ? "sm:text-left sm:self-start" : "xl:mt-4",
+                isCasual ? "w-full max-w-3xl text-left" : "xl:mt-4",
               )}
             >
               <h2
@@ -194,7 +194,7 @@ export function Section({
               className={cn(
                 "flex flex-col w-full justify-center items-center",
                 isCasual
-                  ? "mt-6 lg:mt-10"
+                  ? "mt-6 lg:mt-10 max-w-3xl"
                   : "flex-1 h-full mt-2 lg:mt-4 xl:mt-6",
               )}
             >
