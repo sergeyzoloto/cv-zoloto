@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useScrollContext } from "@/context/scroll-context"; // Import ScrollContext
+import { useTone } from "@/context/tone-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/data/translations";
 import navigationLinks from "@/data/links";
@@ -11,6 +12,7 @@ export function NavigationBar() {
   const { language } = useLanguage();
   const t = translations[language];
   const { activeSection } = useScrollContext(); // Get active section from context
+  const { tone } = useTone();
 
   const navItems = Object.entries(navigationLinks).map(([key, link]) => ({
     key: key as NavigationKeys,
@@ -19,12 +21,29 @@ export function NavigationBar() {
   }));
 
   const [isExpanded, setIsExpanded] = useState(false);
+  // In formal tone <main> scrolls, so its scrollbar sits inside the viewport and
+  // a fixed element is measured from the window edge. In casual the document
+  // scrolls and the viewport already excludes the scrollbar. Offset by the
+  // scrollbar's width so both tones leave the same gap to it.
+  const [scrollbarWidth, setScrollbarWidth] = useState(0);
+
+  useEffect(() => {
+    const measure = () => {
+      const main = document.querySelector("main");
+      const inner = main ? main.offsetWidth - main.clientWidth : 0;
+      setScrollbarWidth(inner > 0 ? inner : 0);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [tone]);
 
   return (
     <div
-      className={`z-100 fixed right-1/2 translate-x-1/2 lg:translate-x-0 bottom-0 lg:right-6 lg:bottom-1/2 lg:translate-y-1/2 text-white max-w-min rounded-lg ${
+      className={`z-100 fixed right-1/2 translate-x-1/2 lg:translate-x-0 bottom-0 lg:right-[calc(1.5rem+var(--nav-sbw,0px))] lg:bottom-1/2 lg:translate-y-1/2 text-white max-w-min rounded-lg ${
         isExpanded ? "opacity-100" : "opacity-70"
       } transition-opacity duration-300`}
+      style={{ "--nav-sbw": `${scrollbarWidth}px` } as React.CSSProperties}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
